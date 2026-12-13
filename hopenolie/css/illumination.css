@@ -1,0 +1,381 @@
+/* HopeNoLie — illumination: motion for every part of the page (driven by js/illumination.js).
+   Rule of the house: the resting state of every element is fully visible. Hidden "before" states exist only
+   inside keyframes or behind .lum-reveal (added by JS, never under reduced motion), so nothing can get stuck
+   invisible. styles.css already strips all animation and transition under prefers-reduced-motion. */
+
+@property --lum-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@property --lum-sweep { syntax: "<percentage>"; initial-value: -30%; inherits: false; }
+
+/* ============================================================ the two canvases */
+.lum-air, .lum-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
+.lum-air { z-index: -1; }
+.lum-fx { z-index: 90; }          /* above the reading ceremony (z 80) so sparks fly over it */
+.lum-mirror { position: absolute; left: -99999px; top: 0; visibility: hidden; white-space: pre-wrap; overflow-wrap: break-word; word-wrap: break-word; }
+
+/* sunbeams in light mode, a slow candle haze in dark mode */
+.lum .vignette::before {
+  content: ""; position: absolute; inset: -30vmax; pointer-events: none;
+  background: conic-gradient(from 200deg at 78% -8%, transparent 0deg, rgba(255, 228, 160, 0.16) 8deg, transparent 15deg, transparent 24deg, rgba(255, 228, 160, 0.10) 29deg, transparent 36deg, transparent 47deg, rgba(255, 228, 160, 0.13) 53deg, transparent 60deg);
+  animation: lum-beams 38s ease-in-out infinite alternate; transform-origin: 78% 0%;
+}
+:root[data-theme="dark"] .lum .vignette::before, :root[data-theme="dark"].lum .vignette::before {
+  background: radial-gradient(60% 40% at 50% 108%, rgba(255, 150, 60, 0.10), transparent 70%);
+  animation: lum-haze 7s ease-in-out infinite alternate;
+}
+@keyframes lum-beams { from { rotate: -3deg; opacity: 0.7; } to { rotate: 4deg; opacity: 1; } }
+@keyframes lum-haze { from { opacity: 0.55; scale: 1; } to { opacity: 1; scale: 1.06; } }
+
+/* ============================================================ header: gilded thread of progress */
+.lum .site-header { transition: box-shadow 0.6s var(--ease), background 0.6s, padding 0.5s var(--ease); }
+.lum .site-header::after {
+  content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
+  transform-origin: 0 50%; transform: scaleX(var(--lum-progress, 0));
+  background: linear-gradient(90deg, var(--gold-1), var(--gold-3) 70%, var(--gold-4));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--gold-3) 70%, transparent); pointer-events: none;
+}
+.lum .site-header.lum-scrolled { padding-top: 6px; padding-bottom: 6px; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+.lum .nav a { position: relative; transition: color 0.35s; }
+.lum .nav a::after {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: 2px; height: 1px; transform: scaleX(0); transform-origin: 50% 50%;
+  background: linear-gradient(90deg, transparent, var(--gold-2), transparent); transition: transform 0.5s var(--ease);
+}
+.lum .nav a:hover { box-shadow: none; }
+.lum .nav a:hover::after, .lum .nav a.is-current::after { transform: scaleX(1); }
+.lum .nav a.is-current { color: var(--iris); }
+.lum .brand .seal { transition: rotate 0.8s cubic-bezier(.3, 1.6, .5, 1), filter 0.5s; }
+.lum .brand:hover .seal { rotate: -14deg; filter: drop-shadow(0 3px 6px rgba(60, 20, 5, 0.45)) drop-shadow(0 0 8px color-mix(in srgb, var(--gold-3) 70%, transparent)); }
+:root:not(.lum-calm) .site-header .brand .seal { animation: lum-stamp 0.9s cubic-bezier(.2, 1.4, .4, 1) 0.15s both; }
+@keyframes lum-stamp { 0% { scale: 2.4; rotate: -30deg; opacity: 0; filter: blur(3px); } 60% { scale: 0.92; opacity: 1; filter: none; } 100% { scale: 1; rotate: 0deg; } }
+:root:not(.lum-calm) .site-header .brand-word { animation: lum-ink-in 1.4s var(--ease) 0.4s both; }
+:root:not(.lum-calm) .trust-pill { animation: lum-fade-down 0.9s var(--ease) 0.7s both; }
+:root:not(.lum-calm) .icon-btn { animation: lum-fade-down 0.9s var(--ease) 0.8s both; transition: transform 0.5s cubic-bezier(.3, 1.6, .5, 1), box-shadow 0.4s; }
+:root:not(.lum-calm) .icon-btn:hover { transform: rotate(-20deg) scale(1.08); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold-3) 25%, transparent), 0 0 18px color-mix(in srgb, var(--gold-3) 45%, transparent); }
+@keyframes lum-fade-down { from { opacity: 0; translate: 0 -10px; } }
+
+/* ============================================================ the title page is written in ink */
+:root:not(.lum-calm) .hero { translate: 0 calc(var(--lum-par, 0) * 90px); opacity: calc(1 - var(--lum-par, 0) * 0.55); }
+:root:not(.lum-calm) .hero .eyebrow { animation: lum-eyebrow 1.6s var(--ease) 0.2s both; }
+@keyframes lum-eyebrow { from { opacity: 0; letter-spacing: 0.6em; filter: blur(4px); } }
+:root:not(.lum-calm) .hero .fleuron { animation: lum-fleuron 1.4s cubic-bezier(.3, 1.4, .5, 1) 0.6s both; }
+:root:not(.lum-calm) .hero .fleuron.flip { animation-name: lum-fleuron-flip; }
+@keyframes lum-fleuron { from { opacity: 0; rotate: -120deg; scale: 0.3; } }
+@keyframes lum-fleuron-flip { from { opacity: 0; rotate: 120deg; scale: -0.3 0.3; } }
+
+:root:not(.lum-calm) .wordmark { position: relative; width: fit-content; margin-inline: auto; }
+:root:not(.lum-calm) .wordmark span {
+  animation: lum-write 2.3s cubic-bezier(.55, .05, .3, 1) 0.35s both, gilt 9s ease-in-out 2.6s infinite alternate;
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--gold-1) 40%, transparent)) drop-shadow(0 0 0 transparent);
+}
+@keyframes lum-write {
+  0% { clip-path: inset(-20% 100% -30% 0); filter: blur(2px) drop-shadow(0 0 0 transparent); }
+  85% { filter: none; }
+  100% { clip-path: inset(-20% -5% -30% 0); }
+}
+/* the nib: a bright point that travels with the writing */
+:root:not(.lum-calm) .wordmark::after {
+  content: ""; position: absolute; top: 50%; left: 8%; width: 30px; height: 30px; margin: -15px; border-radius: 50%; pointer-events: none; z-index: 2;
+  background: radial-gradient(circle, #fff 0 12%, #fff6d6 22%, color-mix(in srgb, var(--gold-3) 85%, transparent) 42%, transparent 72%);
+  box-shadow: 0 0 34px 14px color-mix(in srgb, var(--gold-3) 60%, transparent), 0 0 80px 30px color-mix(in srgb, var(--gold-2) 25%, transparent);
+  animation: lum-nib 2.3s cubic-bezier(.55, .05, .3, 1) 0.35s both;
+}
+@keyframes lum-nib {
+  0% { left: 3%; top: 62%; opacity: 0; }
+  6% { opacity: 1; }
+  25% { top: 36%; } 45% { top: 66%; } 65% { top: 40%; } 82% { top: 60%; }
+  92% { opacity: 1; }
+  100% { left: 99%; top: 48%; opacity: 0; }
+}
+/* after the writing: one long glint and a warm bloom */
+:root:not(.lum-calm) .wordmark::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(40% 60% at 50% 55%, color-mix(in srgb, var(--gold-3) 35%, transparent), transparent 70%);
+  opacity: 0; animation: lum-bloom 2.4s ease-out 2.4s both;
+}
+@keyframes lum-bloom { 0% { opacity: 0; scale: 0.6; } 30% { opacity: 1; } 100% { opacity: 0; scale: 1.4; } }
+:root:not(.lum-calm) .wordmark:hover span { filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--gold-1) 40%, transparent)) drop-shadow(0 0 18px color-mix(in srgb, var(--gold-3) 55%, transparent)); transition: filter 0.6s; }
+
+:root:not(.lum-calm) .motto { animation: lum-ink-in 1.5s var(--ease) 1.5s both; }
+:root:not(.lum-calm) .motto em { position: relative; display: inline-block; }
+:root:not(.lum-calm) .motto em::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -0.08em; height: 2px; border-radius: 2px; transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--iris), color-mix(in srgb, var(--iris) 30%, var(--gold-2)));
+  animation: lum-underline 1.1s cubic-bezier(.6, .05, .3, 1) 2.3s both;
+}
+@keyframes lum-underline { from { transform: scaleX(0); } }
+@keyframes lum-ink-in { from { opacity: 0; filter: blur(8px); translate: 0 8px; } }
+:root:not(.lum-calm) .hero .lede { animation: lum-ink-in 1.4s var(--ease) 1.8s both; }
+:root:not(.lum-calm) .hero-points li { animation: lum-ink-in 1s var(--ease) both; }
+:root:not(.lum-calm) .hero-points li:nth-child(1) { animation-delay: 2.05s; } :root:not(.lum-calm) .hero-points li:nth-child(2) { animation-delay: 2.2s; } :root:not(.lum-calm) .hero-points li:nth-child(3) { animation-delay: 2.35s; }
+:root:not(.lum-calm) .hero-points .dot { animation: lum-gem 1.2s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: inherit; }
+@keyframes lum-gem { from { rotate: -180deg; scale: 0; } }
+:root:not(.lum-calm) .hero-points li:hover .dot { animation: lum-gem-spin 1.2s var(--ease); box-shadow: 0 0 10px currentColor; }
+@keyframes lum-gem-spin { to { rotate: 180deg; } }
+
+/* ============================================================ the reader */
+:root:not(.lum-calm) .reader { animation: lum-rise-card 1.3s var(--ease) 1.2s both; }
+@keyframes lum-rise-card { from { opacity: 0; translate: 0 40px; scale: 0.98; filter: blur(4px); } }
+.lum .reader::before { background-size: 300% 300%; animation: lum-corner 8s ease-in-out infinite alternate; }
+@keyframes lum-corner { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+/* a thread of light runs around the page while you write */
+.lum .reader::after {
+  content: ""; position: absolute; inset: -2px; border-radius: calc(var(--radius) + 2px); pointer-events: none; z-index: 2; padding: 2px;
+  background: conic-gradient(from var(--lum-angle), transparent 0 62%, color-mix(in srgb, var(--gold-2) 60%, transparent) 76%, var(--gold-4) 82%, color-mix(in srgb, var(--gold-2) 60%, transparent) 88%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity 0.9s var(--ease); animation: lum-orbit 7s linear infinite;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--gold-3) 80%, transparent));
+}
+.lum .reader:focus-within::after { opacity: 1; }
+@keyframes lum-orbit { to { --lum-angle: 360deg; } }
+
+.lum .tabs { position: relative; }
+.lum .tab { transition: color 0.4s, letter-spacing 0.5s var(--ease); }
+.lum .tab:hover { letter-spacing: 0.14em; }
+.lum .tab svg { transition: transform 0.6s cubic-bezier(.3, 1.6, .5, 1); }
+.lum .tab:hover svg, .lum .tab.is-active svg { transform: rotate(-8deg) scale(1.12); }
+.lum .tab-ink { box-shadow: 0 0 12px color-mix(in srgb, var(--gold-3) 80%, transparent); transition: transform 0.7s cubic-bezier(.6, .05, .25, 1.15), width 0.7s cubic-bezier(.6, .05, .25, 1.15); }
+.lum .panel { animation: lum-panel 0.8s var(--ease); }
+@keyframes lum-panel { from { opacity: 0; filter: blur(6px); translate: 0 10px; } }
+
+.lum .segmented span { position: relative; overflow: hidden; transition: all 0.35s var(--ease); }
+.lum .segmented label:hover span { translate: 0 -2px; box-shadow: 0 6px 14px -8px rgba(80, 50, 15, 0.5); }
+.lum .segmented input:checked + span::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--gold-4) 75%, transparent) 48%, transparent 66%);
+  animation: lum-glint-once 0.9s var(--ease) both;
+}
+@keyframes lum-glint-once { from { translate: -110% 0; } to { translate: 110% 0; } }
+
+.lum .editor { transition: box-shadow 0.6s var(--ease), border-color 0.6s; }
+.lum .editor:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-3) 35%, transparent), 0 18px 40px -22px color-mix(in srgb, var(--gold-1) 70%, transparent), inset 0 1px 6px rgba(80, 50, 15, 0.08); }
+.lum textarea { transition: background-color 0.6s; }
+.lum .count { transition: color 0.5s, text-shadow 0.5s; }
+.lum .count.ok { color: var(--sage); text-shadow: 0 0 12px color-mix(in srgb, var(--sage) 40%, transparent); }
+
+/* drop a file: the veil turns to swirling gold */
+.lum .drop-veil { overflow: hidden; }
+.lum .drop-veil::before {
+  content: ""; position: absolute; inset: -50%; pointer-events: none;
+  background: conic-gradient(from var(--lum-angle), transparent, color-mix(in srgb, var(--gold-3) 40%, transparent), transparent 30%, color-mix(in srgb, var(--iris) 18%, transparent), transparent 60%, color-mix(in srgb, var(--gold-3) 40%, transparent), transparent);
+  animation: lum-orbit 3.5s linear infinite; opacity: 0.8;
+}
+.lum .drop-veil span { position: relative; animation: lum-breathe 1.6s ease-in-out infinite; }
+@keyframes lum-breathe { 50% { scale: 1.06; } }
+.lum .dropzone { transition: border-color 0.4s, background 0.4s, box-shadow 0.5s var(--ease); }
+.lum .dropzone:hover, .lum .dropzone.is-drag { box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold-3) 25%, transparent), 0 20px 50px -30px color-mix(in srgb, var(--gold-1) 80%, transparent); }
+.lum .dropzone:hover .dz-icon, .lum .dropzone.is-drag .dz-icon { animation: lum-float 2s ease-in-out infinite; box-shadow: 0 0 18px color-mix(in srgb, var(--gold-3) 50%, transparent); }
+@keyframes lum-float { 50% { translate: 0 -6px; rotate: -4deg; } }
+.lum .dz-preview:not([hidden]) img { animation: lum-develop 2.2s var(--ease) both; }
+@keyframes lum-develop { 0% { opacity: 0; filter: sepia(1) blur(12px) brightness(1.6); scale: 1.04; } 50% { opacity: 1; filter: sepia(0.6) blur(3px) brightness(1.15); } 100% { filter: none; scale: 1; } }
+
+.lum .fairness[open] .fair-note, .lum .fairness[open] .check { animation: lum-ink-in 0.8s var(--ease) both; }
+.lum .fairness[open] .check:nth-child(2) { animation-delay: 0.08s; } .lum .fairness[open] .check:nth-child(3) { animation-delay: 0.16s; }
+.lum .check { transition: box-shadow 0.4s var(--ease), border-color 0.4s, translate 0.4s var(--ease); }
+.lum .check:hover { translate: 0 -2px; }
+.lum .check:has(input:checked) { border-color: var(--gold-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-3) 28%, transparent), 0 10px 24px -16px color-mix(in srgb, var(--gold-1) 80%, transparent); }
+
+/* ============================================================ wax buttons */
+.lum .btn { translate: var(--mx, 0px) var(--my, 0px); transition: translate 0.35s var(--ease), transform 0.2s var(--ease), box-shadow 0.35s, background 0.3s, opacity 0.2s; }
+.lum .btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+.lum .btn-primary > * { position: relative; z-index: 1; }
+.lum .lum-glint {
+  position: absolute !important; inset: 0; z-index: 0 !important; pointer-events: none;
+  background: linear-gradient(105deg, transparent 0 calc(var(--lum-sweep) - 18%), rgba(255, 238, 190, 0.55) var(--lum-sweep), transparent calc(var(--lum-sweep) + 18%));
+  mix-blend-mode: screen; animation: lum-sweep 5.5s ease-in-out 3s infinite;
+}
+.lum .btn-primary:hover .lum-glint { animation-duration: 1.4s; animation-delay: 0s; }
+@keyframes lum-sweep { 0% { --lum-sweep: -30%; } 45%, 100% { --lum-sweep: 130%; } }
+.lum .btn-primary:hover:not(:disabled) svg { animation: lum-nudge 0.9s ease-in-out infinite; }
+@keyframes lum-nudge { 50% { translate: 4px 0; } }
+.lum .lum-press { animation: lum-press 0.5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes lum-press { 30% { transform: scale(0.93); } }
+.lum .btn-primary.is-busy { animation: lum-busy 1.6s ease-in-out infinite; }
+@keyframes lum-busy { 50% { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--gold-3), 0 0 30px color-mix(in srgb, var(--gold-3) 70%, transparent); } }
+.lum .link-btn, .lum .file-btn { transition: color 0.3s, box-shadow 0.4s var(--ease), translate 0.3s var(--ease); }
+.lum .link-btn:hover, .lum .file-btn:hover { box-shadow: inset 0 -1px 0 var(--gold-2); translate: 0 -1px; }
+.lum .model-pill { transition: color 0.5s, box-shadow 0.6s; }
+.lum .model-pill.is-loading { animation: lum-shimmer-text 1.8s linear infinite; background: linear-gradient(90deg, transparent 30%, color-mix(in srgb, var(--gold-3) 30%, transparent) 50%, transparent 70%) 0 0 / 200% 100%; }
+.lum .model-pill.is-ready { box-shadow: 0 0 0 1px color-mix(in srgb, var(--sage) 40%, transparent), 0 0 16px color-mix(in srgb, var(--sage) 25%, transparent); }
+@keyframes lum-shimmer-text { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+
+/* ============================================================ cards tilt under the pointer */
+.lum-has-sheen { position: relative; }
+.questions.lum-has-sheen { position: sticky; }
+.lum .tile, .lum .care-card, .lum .sec-item {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s;
+  transform-style: preserve-3d;
+}
+.lum .tile:hover, .lum .care-card:hover, .lum .sec-item:hover { --lift: -6px; box-shadow: var(--shadow-lg); border-color: var(--gold-2); }
+.lum .tile:hover .tile-icon { animation: lum-icon 0.9s cubic-bezier(.3, 1.6, .5, 1); box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 12%, transparent), 0 0 22px color-mix(in srgb, currentColor 35%, transparent); }
+.lum .tile-icon { transition: box-shadow 0.5s; }
+@keyframes lum-icon { 40% { rotate: -14deg; scale: 1.18; } }
+.lum .tile-icon svg path, .lum .tile-icon svg circle, .lum .tile-icon svg rect { stroke-dasharray: 80; stroke-dashoffset: 0; }
+.lum .tile:hover .tile-icon svg path, .lum .tile:hover .tile-icon svg circle, .lum .tile:hover .tile-icon svg rect { animation: lum-redraw 1.1s var(--ease); }
+@keyframes lum-redraw { from { stroke-dashoffset: 80; } }
+
+/* ============================================================ scroll reveals */
+.lum .lum-reveal { transition: opacity 1.1s var(--ease) var(--d, 0s), translate 1.1s var(--ease) var(--d, 0s), filter 1.1s var(--ease) var(--d, 0s), scale 1.1s var(--ease) var(--d, 0s), clip-path 1.4s cubic-bezier(.6, .05, .3, 1) var(--d, 0s); }
+.lum-reveal:not(.is-in) { opacity: 0; translate: 0 36px; filter: blur(6px); }
+
+.lum .lum-reveal[data-lum="tile"] { transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s, opacity 1.1s var(--ease) var(--d, 0s), translate 1.1s var(--ease) var(--d, 0s), filter 1.1s var(--ease) var(--d, 0s), scale 1.1s var(--ease) var(--d, 0s); }
+.lum .facts li.lum-reveal { transition: box-shadow 0.4s, opacity 1.1s var(--ease) var(--d, 0s), translate 1.1s var(--ease) var(--d, 0s), filter 1.1s var(--ease) var(--d, 0s); }
+
+/* section heads: the rule draws out from the fleuron, the heading inks itself in */
+.lum-reveal[data-lum="head"]:not(.is-in) { opacity: 1; translate: none; filter: none; }
+.lum-reveal[data-lum="head"]::before { transition: background-size 1.6s cubic-bezier(.6, .05, .3, 1) 0.1s, rotate 1.4s cubic-bezier(.3, 1.4, .5, 1), opacity 0.8s; }
+.lum-reveal[data-lum="head"]:not(.is-in)::before { background-size: 0% 1px; rotate: -200deg; opacity: 0; }
+.lum-reveal[data-lum="head"] > * { transition: opacity 1.2s var(--ease), translate 1.2s var(--ease), filter 1.2s var(--ease), letter-spacing 1.6s var(--ease); }
+.lum-reveal[data-lum="head"] > h2 { transition-delay: 0.25s; } .lum-reveal[data-lum="head"] > p:not(.eyebrow) { transition-delay: 0.5s; }
+.lum-reveal[data-lum="head"]:not(.is-in) > * { opacity: 0; translate: 0 14px; filter: blur(7px); }
+.lum-reveal[data-lum="head"]:not(.is-in) > .eyebrow { letter-spacing: 0.5em; }
+
+.lum-reveal[data-lum="tile"]:not(.is-in) { translate: 0 50px; scale: 0.96; }
+.lum-reveal[data-lum="ladder"]:not(.is-in) { translate: -26px 0; }
+.lum-reveal[data-lum="ink"]:not(.is-in) { translate: 0 10px; filter: blur(10px); }
+.lum-reveal[data-lum="fact"] { position: relative; }
+.lum-reveal[data-lum="fact"]:not(.is-in) { translate: -30px 0; }
+.lum-reveal[data-lum="fact"]::before {
+  content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--gold-3), var(--iris));
+  transform-origin: 50% 0; transition: transform 1s cubic-bezier(.6, .05, .3, 1) calc(var(--d, 0s) + 0.3s);
+}
+.lum-reveal[data-lum="fact"]:not(.is-in)::before { transform: scaleY(0); }
+.lum-reveal[data-lum="seal"]:not(.is-in) { translate: 0 20px; }
+.lum-reveal[data-lum="seal"] .flow-n { transition: scale 0.8s cubic-bezier(.2, 1.5, .4, 1) calc(var(--d, 0s) + 0.25s), rotate 0.8s cubic-bezier(.2, 1.5, .4, 1) calc(var(--d, 0s) + 0.25s), opacity 0.4s calc(var(--d, 0s) + 0.25s), filter 0.8s calc(var(--d, 0s) + 0.25s); }
+.lum-reveal[data-lum="seal"]:not(.is-in) .flow-n { scale: 2.6; rotate: -40deg; opacity: 0; filter: blur(3px); }
+.lum-reveal[data-lum="thread"]:not(.is-in) { opacity: 0; translate: none; filter: none; clip-path: inset(0 100% 0 0); }
+.lum-reveal[data-lum="thread"].is-in { clip-path: inset(0 0 0 0); }
+
+.lum .flow-n { transition: box-shadow 0.5s; }
+.lum .flow-step:hover .flow-n { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--gold-3), 0 0 20px color-mix(in srgb, var(--gold-3) 70%, transparent); rotate: -10deg; transition: rotate 0.6s cubic-bezier(.3, 1.6, .5, 1), box-shadow 0.5s; }
+.lum .flow-arrow { position: relative; overflow: visible; }
+.lum .flow-arrow::before {
+  content: ""; position: absolute; top: -2px; left: 0; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold-4); box-shadow: 0 0 8px 2px var(--gold-3); animation: lum-travel 3.2s ease-in-out infinite;
+}
+@keyframes lum-travel { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 5px); opacity: 0; } }
+.lum .vl-chip { transition: box-shadow 0.4s, translate 0.4s var(--ease); }
+.lum .verdict-ladder li:hover .vl-chip { translate: 4px 0; box-shadow: 0 0 14px color-mix(in srgb, currentColor 30%, transparent); }
+.lum .facts li { transition: translate 0.4s var(--ease), box-shadow 0.4s; }
+.lum .facts li:hover { translate: 6px 0; box-shadow: -6px 0 16px -10px var(--iris); }
+
+/* ============================================================ results: unfurl once the ceremony ends */
+.results.lum-wait > * { opacity: 0 !important; animation: none !important; }
+.lum .results.lum-play > * { animation: lum-unfurl 1.1s var(--ease) both; }
+.lum .results.lum-play > *:nth-child(2) { animation-delay: 0.12s; } .lum .results.lum-play > *:nth-child(3) { animation-delay: 0.24s; }
+.lum .results.lum-play > *:nth-child(4) { animation-delay: 0.36s; } .lum .results.lum-play > *:nth-child(5) { animation-delay: 0.48s; }
+.lum .results.lum-play > *:nth-child(6) { animation-delay: 0.6s; } .lum .results.lum-play > *:nth-child(n+7) { animation-delay: 0.72s; }
+@keyframes lum-unfurl { from { opacity: 0; clip-path: inset(0 0 100% 0 round 8px); translate: 0 24px; filter: blur(5px); } 60% { filter: none; } to { clip-path: inset(-40px -40px -40px -40px); } }
+.lum .results.lum-play .verdict .chip { animation: lum-chip 0.9s cubic-bezier(.2, 1.5, .4, 1) 0.35s both; }
+@keyframes lum-chip { from { opacity: 0; scale: 1.9; rotate: -10deg; filter: blur(3px); } }
+.lum .results.lum-play .verdict h2 { animation: lum-ink-in 1.2s var(--ease) 0.5s both; }
+.lum .results.lum-play .verdict-sub { animation: lum-ink-in 1.2s var(--ease) 0.7s both; }
+.lum .results.lum-play .meta-list > * { animation: lum-ink-in 0.8s var(--ease) both; animation-delay: 0.8s; }
+.lum .results.lum-play .pg-ring { animation: lum-dial 1.4s cubic-bezier(.2, 1.2, .4, 1) 0.35s both; }
+@keyframes lum-dial { from { opacity: 0; rotate: -90deg; scale: 0.6; } }
+.lum .results .pg-ring::after {
+  content: ""; position: absolute; inset: -9px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from var(--lum-angle), transparent 0 80%, color-mix(in srgb, var(--gold-3) 80%, transparent) 92%, transparent);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation: lum-orbit 6s linear infinite;
+}
+.lum .results.lum-play .pg-band { animation: lum-ink-in 0.8s var(--ease) both; }
+.lum .results.lum-play .pg-band:nth-child(1) { animation-delay: 0.9s; } .lum .results.lum-play .pg-band:nth-child(2) { animation-delay: 1.02s; } .lum .results.lum-play .pg-band:nth-child(3) { animation-delay: 1.14s; }
+.lum .results .pg-band.is-on { position: relative; overflow: hidden; }
+.lum .results.lum-play .pg-band.is-on::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--gold-4) 60%, transparent) 50%, transparent 70%);
+  animation: lum-glint-once 1.2s var(--ease) 2.1s both;
+}
+.lum .results.lum-play .signal { animation: lum-ink-in 0.7s var(--ease) both; }
+.lum .results.lum-play .signal:nth-child(2) { animation-delay: 0.05s; } .lum .results.lum-play .signal:nth-child(3) { animation-delay: 0.1s; }
+.lum .results.lum-play .signal:nth-child(4) { animation-delay: 0.15s; } .lum .results.lum-play .signal:nth-child(5) { animation-delay: 0.2s; }
+.lum .results.lum-play .signal:nth-child(n+6) { animation-delay: 0.25s; }
+.lum .results .signal { transition: translate 0.35s var(--ease), box-shadow 0.4s, border-color 0.4s; }
+.lum .results .signal:hover { translate: 4px 0; box-shadow: var(--shadow); }
+.lum .results .sig-bar { transform-origin: 50% 100%; }
+.lum .results.lum-play .sig-bar { animation: lum-bar 0.9s cubic-bezier(.3, 1.4, .5, 1) 0.6s both; }
+@keyframes lum-bar { from { transform: scaleY(0); } }
+.lum .results.lum-play .balance-col li { animation: lum-ink-in 0.7s var(--ease) both; animation-delay: 1.2s; }
+.lum .results .doc .s { transition: background-color 0.4s, box-shadow 0.4s; }
+.lum .results .doc .s:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold-3) 45%, transparent); }
+.lum .care-note .care-icon { animation: lum-heart 2.6s ease-in-out infinite; }
+@keyframes lum-heart { 0%, 60%, 100% { scale: 1; } 30% { scale: 1.12; } 45% { scale: 0.98; } }
+.lum .results.lum-play .verdict::before { animation: lum-corners-in 1.6s cubic-bezier(.6, .05, .3, 1) 0.3s both, lum-corner 8s ease-in-out 1.9s infinite alternate; background-size: 300% 300%; }
+@keyframes lum-corners-in { from { opacity: 0; scale: 1.08; filter: blur(4px); } }
+
+/* ============================================================ toast, footer, selection */
+.lum .toast { transition: opacity 0.5s var(--ease), transform 0.6s cubic-bezier(.3, 1.5, .5, 1), filter 0.5s; filter: blur(4px); }
+.lum .toast.is-on { filter: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold-2) 60%, transparent), 0 12px 30px -12px rgba(0, 0, 0, 0.5), 0 0 24px color-mix(in srgb, var(--gold-3) 30%, transparent); }
+.lum .site-footer::before { animation: lum-fleuron-glow 4.5s ease-in-out infinite; }
+@keyframes lum-fleuron-glow { 50% { text-shadow: 0 0 14px color-mix(in srgb, var(--gold-3) 90%, transparent); color: var(--gold-3); } }
+.lum ::selection { background: color-mix(in srgb, var(--gold-3) 65%, transparent); text-shadow: 0 0 8px color-mix(in srgb, var(--gold-4) 80%, transparent); }
+
+/* ============================================================ the theme spreads from the switch */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { filter: drop-shadow(0 0 30px rgba(255, 210, 130, 0.6)); }
+
+/* the reading ceremony gains a little more light */
+.lum .rite.is-landed .rite-orbwrap { animation: lum-orb-glow 2.4s ease-out both; }
+@keyframes lum-orb-glow { 0% { filter: drop-shadow(0 0 0 transparent); } 25% { filter: drop-shadow(0 0 40px color-mix(in srgb, var(--gold-3) 80%, transparent)); } 100% { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--gold-3) 30%, transparent)); } }
+
+/* ============================================================ living gold leaf (js/gilding.js) */
+.lum-gold {
+  position: absolute; pointer-events: none; opacity: 0; transition: opacity 1.4s ease, filter 0.8s;
+  filter: drop-shadow(0 1px 0 rgba(90, 55, 10, 0.35)) drop-shadow(0 8px 16px rgba(90, 55, 10, 0.16));
+}
+:root[data-theme="dark"] .lum-gold { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6)) drop-shadow(0 0 22px rgba(255, 190, 90, 0.16)); }
+.wordmark.lum-gilded .lum-gold { opacity: 1; }
+.wordmark.lum-gilded > span { opacity: 0; transition: opacity 1.4s ease; }
+.wordmark.lum-gilded:hover .lum-gold { filter: drop-shadow(0 1px 0 rgba(90, 55, 10, 0.35)) drop-shadow(0 0 26px rgba(233, 205, 132, 0.55)); }
+
+/* ============================================================ manuscript vines (js/vines.js) */
+.reader > .lum-vines { position: absolute; z-index: 0; overflow: visible; pointer-events: none; }
+.lv-stem { fill: none; stroke: var(--gold-2); stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.lv-tendril { fill: none; stroke: var(--gold-2); stroke-width: 1.05; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.lv-leaf { stroke-width: 0.7; }
+.lv-leaf.s { fill: color-mix(in srgb, var(--sage) 72%, transparent); stroke: color-mix(in srgb, var(--sage) 80%, black); }
+.lv-leaf.g { fill: url(#lv-gold); stroke: var(--gold-1); }
+.lvg-1 { stop-color: var(--gold-1); } .lvg-2 { stop-color: var(--gold-3); }
+.lv-vein { fill: none; stroke: color-mix(in srgb, var(--gold-4) 70%, transparent); stroke-width: 0.6; stroke-linecap: round; }
+.lv-berry { fill: url(#lv-berry); stroke: color-mix(in srgb, var(--gold-1) 70%, transparent); stroke-width: 0.4; }
+.lvb-1 { stop-color: #fffbe6; } .lvb-2 { stop-color: var(--gold-3); } .lvb-3 { stop-color: var(--gold-1); }
+.lv-petal { fill: var(--iris); stroke: var(--gold-2); stroke-width: 0.45; }
+.lv-heart { fill: var(--gold-3); }
+.lv-sway, .lv-flower, .lv-berry { transform-box: fill-box; opacity: 0; scale: 0; }
+.lv-sway { transform-origin: 0% 50%; }
+.lv-flower, .lv-berry { transform-origin: 50% 50%; }
+.lv-sway.sw { animation: lv-sway 5.5s ease-in-out var(--sd, 0s) infinite alternate; }
+@keyframes lv-sway { from { rotate: calc(var(--sa, 3deg) * -1); } to { rotate: var(--sa, 3deg); } }
+.lv-flower { animation: lv-turn 14s linear infinite; }
+@keyframes lv-turn { to { rotate: 360deg; } }
+:root[data-theme="dark"] .lv-stem, :root[data-theme="dark"] .lv-tendril { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--gold-3) 50%, transparent)); }
+
+/* ============================================================ the quill (js/illumination.js → ceremony) */
+.lum-quill {
+  position: fixed; left: 0; top: 0; width: 72px; height: 60px; z-index: 91; pointer-events: none;
+  transform-origin: 2px 58px; filter: drop-shadow(0 8px 6px rgba(40, 20, 5, 0.28));
+}
+.lq-feather { fill: color-mix(in srgb, #fffaf0 75%, var(--gold-3)); stroke: var(--gold-1); stroke-width: 0.8; }
+:root[data-theme="dark"] .lq-feather { fill: color-mix(in srgb, #f2e6cf 80%, var(--gold-2)); }
+.lq-shaft { fill: none; stroke: var(--gold-1); stroke-width: 1.3; stroke-linecap: round; }
+.rite .rite-title.lum-quilled { font: 700 clamp(34px, 4.6vw, 58px)/1.3 var(--script); max-width: 24ch; animation: none !important; opacity: 1 !important; padding: 0 0.2em; }
+.rite-title.lum-quilled .qw { display: inline-block; white-space: nowrap; }
+.rite-title.lum-quilled .qc { display: inline-block; animation: lq-write var(--qs, 50ms) linear var(--qd, 0s) both, lq-dry 1.8s ease-out calc(var(--qd, 0s) + var(--qs, 50ms)) both; }
+@keyframes lq-write { from { clip-path: inset(-80% 100% -80% 0); } to { clip-path: inset(-80% -80% -80% -80%); } }
+@keyframes lq-dry {
+  from { color: #120801; text-shadow: 0 -1px 0 rgba(255, 255, 255, 0.55), 0 0 1px rgba(0, 0, 0, 0.6); }
+  to { color: var(--ink); text-shadow: none; }
+}
+:root[data-theme="dark"] .rite-title.lum-quilled .qc { animation-name: lq-write, lq-dry-dark; }
+@keyframes lq-dry-dark {
+  from { color: #fff6d8; text-shadow: 0 0 12px rgba(255, 214, 140, 0.9); }
+  to { color: var(--ink); text-shadow: 0 0 0 transparent; }
+}
+.lum .rite.is-landed .rite-sub:not(:empty) { animation-delay: var(--lum-quill-d, 0.25s); }
+.lum .rite.is-landed .rite-hint { transition-delay: var(--lum-quill-d, 1.2s); }
+
+@media (max-width: 680px) {
+  :root:not(.lum-calm) .hero { translate: none; opacity: 1; }
+}
+@media print { .lum-air, .lum-fx, .lum-vines, .lum-gold, .lum-quill { display: none !important; } .wordmark.lum-gilded > span { opacity: 1; } }

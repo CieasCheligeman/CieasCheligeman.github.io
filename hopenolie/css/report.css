@@ -1,0 +1,109 @@
+/* HopeNoLie — PDF report (js/report.js). Only ever visible when printing with html.pdf-mode.
+   An illuminated "certificate of reading": parchment, iron-gall ink, a gold double frame, rubric red. */
+
+#pdfReport { display: none; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+
+  html.pdf-mode, html.pdf-mode body { background: #f7f0e1 !important; margin: 0 !important; padding: 0 !important; }
+  html.pdf-mode body > *:not(#pdfReport) { display: none !important; }
+  html.pdf-mode body::before, html.pdf-mode body::after { display: none !important; }
+  html.pdf-mode #pdfReport { display: block !important; }
+
+  .rp {
+    --ink: #2a1c11; --ink-2: #5b4630; --ink-3: #8a7458;
+    --gold: #a8823a; --gold-2: #c9a45a; --gold-soft: #e9d8ad;
+    --rubric: #7d2416; --sage: #4f6b47; --iris: #4d4f86; --amber: #9a4e17;
+    --parch: #f7f0e1; --parch-2: #efe4cc;
+    color: var(--ink); background: var(--parch);
+    font: 400 10.6pt/1.5 "Hoefler Text", Cochin, Georgia, serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  /* every printed page gets the same margins (cloned on each page fragment) */
+  .rp-page { position: relative; padding: 17mm 18mm 18mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* the gold double frame, drawn on every page */
+  .rp-frame { position: fixed; inset: 7mm; border: 1.4pt solid var(--gold); pointer-events: none; }
+  .rp-frame::after { content: ""; position: absolute; inset: 1.6mm; border: 0.5pt solid var(--gold-2); }
+
+  /* masthead */
+  .rp-mast { display: grid; grid-template-columns: auto 1fr auto; gap: 5mm; align-items: center; }
+  .rp-seal { width: 15mm; height: 15mm; }
+  .rp-seal-wax { fill: var(--rubric); }
+  .rp-seal-ring { fill: none; stroke: #e7c47b; stroke-width: 1.2; }
+  .rp-seal-h { fill: #f6dea0; font: 700 30px "Snell Roundhand", "Apple Chancery", cursive; }
+  .rp-word { font: 700 27pt/1 "Snell Roundhand", "Apple Chancery", cursive; color: var(--gold); letter-spacing: 0.01em; }
+  .rp-kind { margin-top: 1.5mm; font: italic 400 11pt "Hoefler Text", Georgia, serif; color: var(--ink-2); }
+  .rp-when { text-align: right; font-size: 8.6pt; color: var(--ink-2); line-height: 1.45; }
+  .rp-local { margin-top: 1mm; font-variant: small-caps; letter-spacing: 0.06em; color: var(--sage); }
+
+  .rp-rule { display: flex; align-items: center; gap: 4mm; margin: 5mm 0 5.5mm; color: var(--gold); }
+  .rp-rule::before, .rp-rule::after { content: ""; flex: 1; height: 0; border-top: 0.6pt solid var(--gold-2); }
+  .rp-rule span { font-size: 12pt; }
+
+  /* verdict */
+  .rp-verdict { display: grid; grid-template-columns: 1fr 62mm; gap: 8mm; align-items: start; break-inside: avoid; }
+  .rp-chip { display: inline-block; padding: 0.8mm 2.6mm; border: 0.6pt solid var(--rubric); color: var(--rubric); font: 600 7.6pt "Hoefler Text", serif; letter-spacing: 0.14em; text-transform: uppercase; }
+  .rp-title { margin: 3mm 0 2.5mm; font: 600 21pt/1.18 "Hoefler Text", Didot, Georgia, serif; color: var(--ink); }
+  .rp-title::first-letter { color: var(--rubric); font-size: 1.25em; }
+  .rp-sub { margin: 0; color: var(--ink-2); font-size: 10.4pt; }
+  .rp-verdict-score { display: grid; justify-items: center; gap: 3.5mm; }
+  .rp-dial { position: relative; width: 38mm; height: 38mm; }
+  .rp-dial svg { width: 100%; height: 100%; }
+  .rp-dial circle { fill: none; stroke-width: 9; }
+  .rp-dial-bg { stroke: var(--parch-2); }
+  .rp-dial-fg { stroke-linecap: round; stroke: var(--gold); }
+  .rp-ai .rp-dial-fg { stroke: var(--rubric); }
+  .rp-mid .rp-dial-fg { stroke: var(--iris); }
+  .rp-human .rp-dial-fg { stroke: var(--sage); }
+  .rp-dial-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .rp-dial-n { font: 600 25pt/1 Didot, "Hoefler Text", serif; }
+  .rp-dial-n span { font-size: 0.45em; vertical-align: super; margin-left: 0.4mm; }
+  .rp-dial-l { margin-top: 1mm; font-size: 6.6pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); }
+  .rp-legend { width: 100%; display: grid; gap: 1.2mm; }
+  .rp-band { display: grid; grid-template-columns: 15mm 1fr; gap: 2mm; padding: 1mm 2mm; border: 0.5pt solid var(--parch-2); font-size: 7.6pt; color: var(--ink-3); }
+  .rp-band b { font-weight: 600; }
+  .rp-band.is-on { color: var(--ink); border-color: var(--gold); background: #f1e4c4; }
+  .rp-why { margin: 0; font-size: 8pt; font-style: italic; color: var(--ink-2); text-align: center; }
+  .rp-note { margin: 4mm 0 0; padding: 2.2mm 3.5mm; border-left: 1.6pt solid var(--gold); background: #f2e7cd; font-size: 9.4pt; color: var(--ink-2); break-inside: avoid; }
+
+  /* sections */
+  .rp-sec { margin-top: 7mm; }
+  /* a heading or lead line is never left alone at the foot of a page */
+  .rp-lead { break-after: avoid; }
+  .rp-h2 { margin: 0 0 3mm; padding-bottom: 1.2mm; border-bottom: 0.6pt solid var(--gold-2); font: italic 600 14pt "Hoefler Text", Georgia, serif; color: var(--rubric); break-after: avoid; }
+  .rp-h3 { margin: 4mm 0 2mm; font: 600 8pt "Hoefler Text", serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); break-after: avoid; }
+  .rp-lead { margin: -1mm 0 2mm; font-style: italic; color: var(--ink-2); font-size: 9.4pt; }
+  .rp-small { margin: 2.5mm 0 0; font-size: 8.4pt; color: var(--ink-3); font-style: italic; }
+  .rp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .rp-two .rp-h3 { margin-top: 0; }
+  .rp-facts { display: grid; grid-template-columns: auto 1fr; gap: 1.3mm 4mm; margin: 0; font-size: 9.4pt; }
+  .rp-facts dt { color: var(--ink-3); }
+  .rp-facts dd { margin: 0; color: var(--ink); }
+
+  /* signals */
+  .rp-sig { padding: 2.4mm 0 2.4mm 4mm; border-left: 1.2pt solid var(--gold-2); margin-bottom: 2.4mm; break-inside: avoid; }
+  .g-ai .rp-sig { border-left-color: var(--rubric); }
+  .g-human .rp-sig { border-left-color: var(--sage); }
+  .g-neutral .rp-sig { border-left-color: var(--parch-2); }
+  .rp-sig-head { display: flex; flex-wrap: wrap; gap: 1mm 3mm; align-items: baseline; }
+  .rp-sig-t { font-weight: 600; font-size: 10.2pt; }
+  .rp-sig-v { font-size: 8.6pt; color: var(--ink-3); }
+  .rp-sig p { margin: 1mm 0 0; font-size: 9.2pt; color: var(--ink-2); }
+  .rp-sig .rp-sig-c { font-size: 8.6pt; color: var(--ink-3); }
+  .rp-sig-c b { font-weight: 600; color: var(--ink-2); }
+
+  /* the writing / the image */
+  .rp-text { padding: 4mm 5mm; border: 0.5pt solid var(--gold-2); background: #fbf6ea; white-space: pre-wrap; font: 9.6pt/1.55 "Hoefler Text", Georgia, serif; color: var(--ink); }
+  .rp-img-row { display: grid; grid-template-columns: 62mm 1fr; gap: 7mm; align-items: start; break-inside: avoid; }
+  .rp-figure { margin: 0; padding: 2mm; border: 0.6pt solid var(--gold); background: #fbf6ea; }
+  .rp-figure img { display: block; width: 100%; height: auto; max-height: 80mm; object-fit: contain; }
+  .rp-figure figcaption { margin-top: 1.5mm; font-size: 7.6pt; color: var(--ink-3); text-align: center; word-break: break-all; }
+
+  /* closing */
+  .rp-close { margin-top: 8mm; break-inside: avoid; }
+  .rp-close-lead { margin: 0 0 1.5mm; font: italic 600 11pt "Hoefler Text", serif; color: var(--rubric); }
+  .rp-close ul { margin: 0; padding-left: 5mm; font-size: 9.2pt; color: var(--ink-2); }
+  .rp-close li { margin-bottom: 0.8mm; }
+  .rp-colophon { margin: 4mm 0 0; font-size: 7.8pt; color: var(--ink-3); font-style: italic; text-align: center; }
+}

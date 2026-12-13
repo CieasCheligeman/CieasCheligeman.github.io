@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Every network connection is forbidden. Your words and images physically cannot leave this page. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="HopeNoLie reads text and images for AI-associated patterns, explains every signal, and is built to avoid false accusations. Everything runs on your own computer.">
+  <title>HopeNoLie — An Honest AI Reader (Demo)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%237d2416'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%23d9b56c' stroke-width='1.2'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Snell Roundhand,Apple Chancery,cursive' font-weight='700' font-size='17' fill='%23f1d98f'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/calligraphy.css">
+  <link rel="stylesheet" href="css/illumination.css">
+  <link rel="stylesheet" href="css/passage.css">
+  <link rel="stylesheet" href="css/claims.css">
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/passage.js"></script>
+  <script src="js/util.js" defer></script>
+  <script src="js/vault.js" defer></script>
+  <script src="js/files.js" defer></script>
+  <script src="js/emotion.js" defer></script>
+  <script src="js/text-engine.js" defer></script>
+  <script src="js/image-engine.js" defer></script>
+  <script src="js/deep.js" defer></script>
+  <script src="js/ceremony.js" defer></script>
+  <script src="js/report.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/illumination.js" defer></script>
+  <script src="js/vines.js" defer></script>
+  <script src="js/sanctum.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#analyze">Skip to the reader</a>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="HopeNoLie home">
+      <svg class="seal" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path class="seal-wax" d="M20 1.6c2.3 0 3.1 1.9 5 2.6 2 .7 4-.4 5.6.9 1.6 1.4 1 3.5 2 5.2 1 1.8 3.2 2.3 3.6 4.4.4 2-1.4 3.4-1.5 5.4-.1 2 1.6 3.6 1 5.6-.6 2-2.9 2.2-4.1 3.8-1.2 1.6-.9 3.900-2.7 5-1.8 1.1-3.8 0-5.8.5-2 .5-3.1 2.4-5.1 2.4s-3.1-1.9-5.1-2.4c-2-.5-4 .6-5.8-.5-1.8-1.1-1.5-3.4-2.7-5-1.2-1.6-3.5-1.8-4.1-3.8-.6-2 1.1-3.6 1-5.6-.1-2-1.9-3.4-1.5-5.4.4-2.1 2.6-2.6 3.6-4.4 1-1.7.4-3.8 2-5.2 1.6-1.300 3.6-.2 5.6-.9 1.9-.7 2.7-2.6 5-2.6Z"/><circle class="seal-ring" cx="20" cy="20" r="12.5"/><text class="seal-letter" x="20" y="26.5" text-anchor="middle">H</text></svg>
+      <span class="brand-word">HopeNoLie</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#analyze">Reader</a>
+      <a href="#method">How it reads</a>
+      <a href="#ethics">Why we built it</a>
+      <a href="#privacy">Privacy</a>
+      <a href="screen.html">Neurodiversity</a>
+    </nav>
+    <div class="header-end">
+      <span class="trust-pill" title="This page's security policy blocks all network connections."><span class="pulse" aria-hidden="true"></span>On-device · 0 uploads</span>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow"><span class="fleuron" aria-hidden="true">❧</span> An AI-pattern reader for text &amp; images <span class="fleuron flip" aria-hidden="true">❧</span></p>
+      <h1 class="wordmark"><span>HopeNoLie</span></h1>
+      <svg class="swash" viewBox="0 0 640 90" aria-hidden="true">
+        <path pathLength="1" d="M22 52c64 2 118-30 196-16 40 7 52 31 30 36-19 4-25-22 4-28 22-5 44 0 68 1"/>
+        <path pathLength="1" d="M618 52c-64 2-118-30-196-16-40 7-52 31-30 36 19 4 25-22-4-28-22-5-44 0-68 1"/>
+        <path pathLength="1" d="M200 60c-50 14-112 16-160 2M440 60c50 14 112 16 160 2"/>
+        <path class="swash-leaf" d="M320 26c8 9 8 19 0 30-8-11-8-21 0-30Z"/>
+        <circle class="swash-dot" cx="14" cy="52" r="3.2"/><circle class="swash-dot" cx="626" cy="52" r="3.2"/>
+      </svg>
+      <p class="motto">Read the writing, <em>not the writer.</em></p>
+      <p class="lede">HopeNoLie looks for patterns associated with AI — and tells you exactly which ones, why they matter, and who else writes that way. The full version combines four trained detectors with readable, rule-based evidence, and emotional context is weighed, not just word statistics. You choose how strict it is. And your work never leaves your own computer.</p>
+      <ul class="hero-points">
+        <li><span class="dot dot-iris"></span>Every signal explained in plain language</li>
+        <li><span class="dot dot-sage"></span>Four detectors in the full version</li>
+        <li><span class="dot dot-amber"></span>Nothing uploaded, nothing stored</li>
+      </ul>
+    </section>
+
+    <aside class="salt card" aria-labelledby="demo-h">
+      <div class="salt-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44"><path d="M24 21v15"/><circle cx="24" cy="13" r="1.8"/></svg>
+      </div>
+      <div>
+        <h2 id="demo-h">This is a project demo. The trained AI detectors are switched off here.</h2>
+        <p>The full HopeNoLie runs its trained detectors (the “Deep check”) on the user’s own computer, and they are too large for this website. Here you can explore the design and see the writing-pattern signals and image metadata. <strong>The demo won’t say that writing is AI-written, and it can’t judge an image from its pixels.</strong> Accuracy figures on this page describe the full version.</p>
+      </div>
+    </aside>
+
+    <aside class="salt card" aria-labelledby="salt-h">
+      <div class="salt-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44"><path d="M14 18h20l-3 22a3 3 0 0 1-3 2.6h-8A3 3 0 0 1 17 40l-3-22Z"/><path d="M12 18c0-6 5.4-10 12-10s12 4 12 10"/><circle cx="20" cy="13" r="1.1"/><circle cx="24" cy="11.5" r="1.1"/><circle cx="28" cy="13" r="1.1"/><path d="M38 6l1.4 3.2M42 10l-3 .8M6 10l3 1M9.5 5.5l1.2 3"/></svg>
+      </div>
+      <div>
+        <h2 id="salt-h">Take every reading with a grain of salt. Ours included.</h2>
+        <p>No AI detector can tell you who wrote something. Not this one, and not the ones sold with a “99% accurate” badge. HopeNoLie shows you patterns, and patterns are shared by people and machines. In our own testing the full version still misses about a third of AI writing. It has never been tested on many kinds of writers, including neurodivergent writers. <strong>Don’t trust any result here, or anywhere, to decide a grade, a job, a contract or someone’s honesty.</strong></p>
+        <p class="salt-more"><a href="#claims">Why “99% accurate” claims, including Pangram’s and Originality.ai’s, shouldn’t reassure you →</a></p>
+      </div>
+    </aside>
+
+    <section id="analyze" class="reader card" aria-label="Reader">
+      <div class="tabs" role="tablist" aria-label="What would you like to read?">
+        <button role="tab" id="tab-text" aria-controls="panel-text" aria-selected="true" class="tab is-active" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h14M5 9h14M5 14h9M5 19h6"/></svg>Writing
+        </button>
+        <button role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" class="tab" type="button" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Image
+        </button>
+        <span class="tab-ink" aria-hidden="true"></span>
+      </div>
+
+      <!-- TEXT -->
+      <div class="panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+        <fieldset class="genre">
+          <legend>What kind of writing is it?</legend>
+          <div class="segmented">
+            <label><input type="radio" name="genre" value="auto" checked><span>Detect for me</span></label>
+            <label><input type="radio" name="genre" value="academic"><span>Academic</span></label>
+            <label><input type="radio" name="genre" value="script"><span>Script</span></label>
+            <label><input type="radio" name="genre" value="fiction"><span>Novel / fiction</span></label>
+            <label><input type="radio" name="genre" value="general"><span>General</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="genre mode">
+          <legend>How strict should the reading be?</legend>
+          <div class="segmented">
+            <label><input type="radio" name="mode" value="strict" checked><span>Strict — catch more AI</span></label>
+            <label><input type="radio" name="mode" value="gentle"><span>Gentle — fewer false flags</span></label>
+          </div>
+          <p class="mode-note">Strict catches far more AI writing, including polished modern models, and will occasionally flag a person. Gentle almost never flags a person, and misses more AI. Use Gentle when a false accusation would cause real harm.</p>
+        </fieldset>
+
+        <div class="editor" id="textDrop">
+          <label for="textInput" class="sr-only">Writing to read</label>
+          <textarea id="textInput" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Paste writing here — an essay, a chapter, a scene. 150 words or more gives a fairer reading.&#10;&#10;Or drop a .txt, .md, .docx, .fdx or .fountain file anywhere on this box."></textarea>
+          <div class="editor-foot">
+            <span class="count" id="wordCount" aria-live="polite">0 words</span>
+            <div class="editor-actions">
+              <button type="button" class="link-btn" id="sampleBtn">Try an AI-written sample</button>
+              <label class="file-btn">
+                <input type="file" id="textFile" accept=".txt,.md,.markdown,.docx,.fdx,.fountain,text/plain">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14"/></svg>Open file
+              </label>
+            </div>
+          </div>
+          <div class="drop-veil" aria-hidden="true"><span>Drop to read locally</span></div>
+        </div>
+
+        <details class="fairness">
+          <summary>
+            <span>Context that keeps the reading fair</span>
+            <span class="muted">optional — none of this leaves your device</span>
+          </summary>
+          <p class="fair-note">AI detectors are well documented to misjudge some writers more than others. Ticking a box lowers the AI score for that situation (your result will say by how much) and raises the bar for any conclusion. Leave them unticked to see the plain reading.</p>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="fairEsl"><span><strong>English isn’t the writer’s first language</strong><small>Formal vocabulary and steady rhythm count for much less.</small></span></label>
+            <label class="check"><input type="checkbox" id="fairTools"><span><strong>Edited with grammar or spelling tools</strong><small>Tools like Grammarly rewrite phrasing in AI-like ways.</small></span></label>
+            <label class="check"><input type="checkbox" id="fairTemplate"><span><strong>Written to a strict template or rubric</strong><small>Required structure isn’t evidence of anything.</small></span></label>
+            <label class="check"><input type="checkbox" id="fairNd"><span><strong>The writer is, or may be, neurodivergent</strong><small>Doesn’t change the score. Adds a caution note, because detectors can misread literal, structured or even-toned writing. No diagnosis needed.</small></span></label>
+          </div>
+          <p class="fair-note">Wondering about ADHD or autism? The <a href="screen.html">neurodivergent writers page</a> has two published self-screeners. They stay private and are never required.</p>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="analyzeText">
+            <span>Read this writing</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="btn btn-ghost" id="clearText">Clear</button>
+          <span class="model-pill" id="modelStatus" role="status" aria-live="polite">Demo — trained detectors off</span>
+          <span class="kbd-hint"><kbd>⌘</kbd><kbd>↵</kbd> to read</span>
+        </div>
+      </div>
+
+      <!-- IMAGE -->
+      <div class="panel" id="panel-image" role="tabpanel" aria-labelledby="tab-image" hidden>
+        <label class="dropzone" id="imgDrop">
+          <input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/heic">
+          <div class="dz-empty" id="dzEmpty">
+            <div class="dz-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="48" height="48"><rect x="6" y="9" width="36" height="30" rx="7"/><circle cx="17" cy="20" r="3.5"/><path d="m42 31-9-9-17 17"/></svg>
+            </div>
+            <p><strong>Drop an image</strong> or click to choose</p>
+            <p class="muted">PNG, JPEG, WebP, GIF, AVIF · up to 40 MB · read only on this device</p>
+          </div>
+          <div class="dz-preview" id="dzPreview" hidden>
+            <img id="imgPreview" alt="Selected image preview">
+            <div class="dz-meta"><span id="imgName"></span><span class="muted" id="imgSize"></span></div>
+          </div>
+        </label>
+        <p class="honest-note"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          No tool can reliably spot an AI image from its pixels alone. HopeNoLie reads the file’s own provenance labels first. In the full version (not this demo), a trained detector then reads every kind of picture. Its AI line sits above every real photo and human artwork it was tested on, so it misses many AI images rather than accuse a person.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="analyzeImage" disabled>
+            <span>Read this image</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="btn btn-ghost" id="clearImage">Clear</button>
+        </div>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="results" class="results" hidden aria-live="polite" tabindex="-1"></section>
+
+    <section id="claims" class="section claims">
+      <div class="section-head">
+        <p class="eyebrow">About the numbers</p>
+        <h2>“99% accurate” is a sales figure. It isn’t a promise about your writing.</h2>
+        <p>Commercial AI detectors compete on headline accuracy. Those numbers come from test sets the vendor chooses. They say little about whether the result in front of you is right, and nothing about the person who wrote it.</p>
+      </div>
+
+      <div class="claims-why card">
+        <h3>Why a headline accuracy number misleads</h3>
+        <ul class="facts">
+          <li><strong>It describes a test set, not you.</strong> Accuracy is measured on a collection of texts the company picked. Your essay, your email, your poem and your second language weren’t in it.</li>
+          <li><strong>Small rates become many people.</strong> A 1-in-10,000 false-positive rate, run on 10 million honest essays a year, still wrongly flags about 1,000 people. At 2%, a class of 30 honest students has about a 45% chance that at least one is flagged on a single assignment.</li>
+          <li><strong>Averages hide the writers most at risk.</strong> Multilingual writers, neurodivergent writers, poets and anyone taught to write formally are rare in test sets. A good average can coexist with a bad rate for them.</li>
+          <li><strong>“100% AI” is not certainty.</strong> It is a model’s score dressed as a fact. No detector can know who typed the words, or whether a person wrote and then lightly edited them.</li>
+          <li><strong>Regulators have noticed.</strong> In 2025 the U.S. FTC finalized an order against Workado (formerly Content at Scale). It had advertised its AI detector as “98 percent” accurate, but in independent testing it was right only 53% of the time on general-purpose writing.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2 claims-vendors">
+        <article class="card care-card vendor">
+          <p class="vendor-tag">Pangram Labs</p>
+          <h3>“About 1 false positive in 10,000”</h3>
+          <p class="vendor-claim">Pangram advertises a false-positive rate of roughly 1 in 10,000 (99.98% accuracy), and its newest model has been reported at 1 in 24,000. To be fair, independent academic researchers have rated it among the strongest detectors they tested.</p>
+          <ul>
+            <li>The headline rate comes from the company’s own evaluation sets. How well it holds on real, mixed, lightly edited or unusual writing is much less established.</li>
+            <li>A tiny average can’t tell you whether <em>this</em> result is one of the errors. The interface still hands the reader one confident label to act on.</li>
+            <li>It’s a closed model. A writer can’t inspect why they were flagged, test it on their own past writing, or see how it treats writers like them.</li>
+            <li>Being the best of a flawed category isn’t the same as being safe enough to decide a grade or a job.</li>
+          </ul>
+        </article>
+        <article class="card care-card vendor">
+          <p class="vendor-tag">Originality.ai</p>
+          <h3>“Most Accurate AI Detector”</h3>
+          <p class="vendor-claim">Originality.ai brands itself the most accurate AI detector, with 99%+ accuracy claimed for its latest models, and sells largely to publishers and agencies who check freelance writers’ work.</p>
+          <ul>
+            <li>Its own pages list different false-positive rates for different models, from about 0.5% up to about 2.8% on its hardest internal test. They also say the figures aren’t comparable across releases. “99%” isn’t one number you can rely on.</li>
+            <li>Much of the “most accurate” evidence is compiled and published by Originality itself. A rival’s benchmark (GPTZero, not neutral either) reported a 4.79% false-positive rate.</li>
+            <li>The cost of a false flag falls on the writer, often a freelancer who loses a client or a payment without ever seeing the evidence.</li>
+            <li>Stricter settings catch more AI and flag more humans. That trade-off is rarely shown next to the headline number.</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="claims-note muted small">Figures are the companies’ own published claims and third-party reports as of December 2026, and they change often. Check the vendors’ current pages. We single out these two because they lead on accuracy marketing, not because they are the worst tools. The same caution applies to every detector, HopeNoLie included. Sources:
+        <a href="https://www.pangram.com/blog/all-about-false-positives-in-ai-detectors" target="_blank" rel="noopener noreferrer">Pangram on false positives</a> ·
+        <a href="https://www.fastcompany.com/91598497/pangram-is-here-to-call-out-your-ai-slop-habit" target="_blank" rel="noopener noreferrer">Fast Company on Pangram</a> ·
+        <a href="https://originality.ai/trust-transparency" target="_blank" rel="noopener noreferrer">Originality.ai trust &amp; transparency</a> ·
+        <a href="https://gptzero.me/news/gptzero-vs-copyleaks-vs-originality/" target="_blank" rel="noopener noreferrer">GPTZero’s comparison</a> ·
+        <a href="https://www.govinfo.gov/content/pkg/FR-2025-05-02/html/2025-07617.htm" target="_blank" rel="noopener noreferrer">FTC / Workado (Federal Register)</a></p>
+    </section>
+
+    <section id="method" class="section">
+      <div class="section-head">
+        <p class="eyebrow">How it reads</p>
+        <h2>Evidence, weighed carefully, shown in full.</h2>
+        <p>HopeNoLie’s percentage is never a mystery. It gathers separate kinds of evidence, explains each one, and shows exactly how each pushed the score up or down.</p>
+      </div>
+      <div class="grid-3">
+        <article class="tile">
+          <div class="tile-icon t-iris" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></div>
+          <h3>Rhythm &amp; structure</h3>
+          <p>How sentence lengths vary, how paragraphs are shaped, and the stock moves — “Moreover…”, lists of three, “it’s not X, it’s Y” — that models fall back on.</p>
+        </article>
+        <article class="tile">
+          <div class="tile-icon t-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <h3>Vocabulary &amp; phrasing</h3>
+          <p>Words and phrases language models overuse, measured as a rate — never as a gotcha. A single “delve” means nothing. Fifteen in a page is a pattern.</p>
+        </article>
+        <article class="tile">
+          <div class="tile-icon t-sage" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M8 6.5 16 11.5M8 17.5l8-5"/></svg></div>
+          <h3>Four trained detectors (full version)</h3>
+          <p>The Deep check runs four open-source neural detectors — Vanguard, Tropa-mini, Desklib and Fakespot — and weighs their votes with the readable signals, using weights measured on known human and AI texts, including essays by non-native English writers, work emails and philosophical writing. It is tuned never to accuse a person lightly: on 793 human texts held back for testing it gave no AI verdicts, at the cost of missing about a third of AI text. It gives no AI verdict under 150 words, when the detectors disagree, on poetry, or without the Deep check. Human writing “fixed” by ChatGPT or a rewriting tool often reads as AI.</p>
+        </article>
+        <article class="tile">
+          <div class="tile-icon t-rose" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg></div>
+          <h3>Emotional context</h3>
+          <p>How feeling moves through the text: whether emotions are lived in specific detail or announced in stock phrases, whether the arc is jagged or evenly mild, whether a tidy moral is bolted on at the end.</p>
+        </article>
+        <article class="tile">
+          <div class="tile-icon t-sage" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M4 8h6M14 16h6"/></svg></div>
+          <h3>Genre-aware weighting</h3>
+          <p>Academic prose is formal by design; scripts are built from fragments; novels have their own clichés. Each genre gets its own weights — and screenplays get dialogue-specific checks.</p>
+        </article>
+        <article class="tile">
+          <div class="tile-icon t-iris" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Strict or Gentle — your call</h3>
+          <p>Strict mode catches far more AI writing and occasionally flags a person. Gentle mode starts leaning “human” and needs three independent kinds of evidence before it speaks up. In both, very short texts get no verdict, and personal writing about grief or trauma makes HopeNoLie <em>more</em> cautious.</p>
+        </article>
+        <article class="tile">
+          <div class="tile-icon t-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 15l3-3 2 2 5-5"/></svg></div>
+          <h3>Images: provenance first</h3>
+          <p>Content Credentials, IPTC AI labels, embedded generator settings and camera data come first. Then, in the full version, a trained detector reads the image at several sizes, and an image-understanding model tells photographs from artwork and screenshots, because detectors misjudge art far more often. Every kind of picture is read and scored, with its own line for photographs and for artwork, each set above every human image of that kind HopeNoLie was tested on. The small pixel tests (noise spectrum, grain, dimensions) are shown for context only.</p>
+        </article>
+      </div>
+
+      <div class="verdict-ladder card">
+        <h3>What HopeNoLie will — and won’t — say</h3>
+        <ol>
+          <li><span class="vl-chip vl-short">Too short</span><span>Under 80 words (Strict) or 120 words (Gentle), there isn’t enough signal to say anything responsible.</span></li>
+          <li><span class="vl-chip vl-human">Reads as human-typical</span><span>Several human patterns, very few AI ones.</span></li>
+          <li><span class="vl-chip vl-inc">Inconclusive</span><span>The most common answer — and an honest one. Most writing sits where people and models overlap.</span></li>
+          <li><span class="vl-chip vl-lean">Some AI-associated patterns</span><span>At least two independent kinds of evidence point the same way. Still not enough to conclude anything.</span></li>
+          <li><span class="vl-chip vl-notable">Many AI-associated patterns</span><span>Independent kinds of evidence agree strongly, on enough text (two kinds in Strict, three in Gentle). Even then: <strong>a reason for a conversation, never proof.</strong></span></li>
+        </ol>
+        <p class="muted">Every result comes with a percentage AI score, from 0% to 100%. HopeNoLie never says “this was written by AI” about text. It has no way to know that, and neither does any other detector.</p>
+      </div>
+    </section>
+
+    <section id="ethics" class="section ethics">
+      <div class="section-head">
+        <p class="eyebrow">Why we built it</p>
+        <h2>A detector is an accusation machine. It should act like it knows that.</h2>
+      </div>
+      <div class="ethics-grid">
+        <div class="manifesto">
+          <p>AI detection is now sold to schools, publishers and employers as a number — <q>87% AI</q> — with little explanation and less doubt. That number can cost a student a grade, a scholarship or their visa status. It can cost a novelist a contract. And the people it lands on hardest are often the ones with the least power to argue back.</p>
+          <p>The public record is sobering:</p>
+          <ul class="facts">
+            <li><strong>OpenAI withdrew its own AI-text classifier</strong> in July 2023, citing its low rate of accuracy.</li>
+            <li><strong>Stanford researchers (Liang et al., <cite>Patterns</cite>, 2023)</strong> found that seven popular detectors misclassified more than half of essays written by non-native English speakers as AI-generated, while judging native speakers’ essays almost perfectly.</li>
+            <li><strong>Vanderbilt University disabled Turnitin’s AI detector</strong> in 2023, citing concerns about false positives and the lack of transparency about how it works.</li>
+            <li><strong>The U.S. Constitution</strong> and passages of the Bible were widely reported to be flagged as AI-written by online detectors in 2023 — text written centuries before language models existed.</li>
+          </ul>
+          <p>We don’t think every company in this space acts in bad faith. But the incentives are clear: a confident number sells better than an honest <q>we can’t tell</q>. HopeNoLie is built the other way round.</p>
+        </div>
+        <aside class="questions card">
+          <h3>Questions to ask any AI detector</h3>
+          <ol>
+            <li>Will it show me <em>why</em>, sentence by sentence?</li>
+            <li>What is its false-positive rate on writers like mine — non-native, neurodivergent, formally trained, or writing about trauma?</li>
+            <li>Was that rate measured independently, or only by the vendor?</li>
+            <li>Where does my document go? Is it kept? Used to train something? Who can read it?</li>
+            <li>Can it say “I don’t know”?</li>
+            <li>Does it tell the person being judged how to contest the result?</li>
+          </ol>
+        </aside>
+      </div>
+
+      <div class="grid-2 care">
+        <article class="card care-card">
+          <h3>If you’ve been accused</h3>
+          <ul>
+            <li>A detector score is not evidence of misconduct. Many institutions say so explicitly in their own guidance.</li>
+            <li>Gather your process: version history (Google Docs, Word), notes, outlines, browser history, earlier drafts.</li>
+            <li>Ask which signals the accusation rests on and whether a human compared it with your earlier work.</li>
+            <li>Offer to talk through your piece — the ideas, the choices, the parts you struggled with. People know their own work.</li>
+            <li>You’re allowed to feel angry or shaken. That isn’t a sign of guilt.</li>
+          </ul>
+        </article>
+        <article class="card care-card">
+          <h3>If you’re an educator or editor</h3>
+          <ul>
+            <li>Never act on a detector alone — including this one.</li>
+            <li>Start with curiosity, not accusation: “Tell me how you wrote this.”</li>
+            <li>Compare with the writer’s own earlier work, not with a statistical average.</li>
+            <li>Remember who is most at risk of false flags: multilingual writers, neurodivergent writers, and anyone taught to write formulaically.</li>
+            <li>Design for process (drafts, reflections, conversation) rather than policing outputs.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="privacy" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Privacy &amp; security</p>
+        <h2>Your work never leaves your computer. That isn’t a promise — it’s how the page is built.</h2>
+      </div>
+      <div class="flow card" aria-label="How your data moves">
+        <div class="flow-step"><span class="flow-n">1</span><h4>You add a file</h4><p>Bytes are read into this tab’s memory — never sent anywhere.</p></div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step"><span class="flow-n">2</span><h4>Sealed instantly</h4><p>Encrypted with a fresh AES-256-GCM key the browser won’t let anyone export. The raw copy is zeroed.</p></div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step"><span class="flow-n">3</span><h4>Read once</h4><p>Decrypted only for the moment of analysis, then the plaintext buffer is wiped.</p></div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step"><span class="flow-n">4</span><h4>Forgotten</h4><p>The key and ciphertext are destroyed. Results auto-erase after 10 minutes, or the moment you choose.</p></div>
+      </div>
+      <div class="grid-3 sec-grid">
+        <div class="sec-item"><h4>No outside network, enforced</h4><p>The page’s Content-Security-Policy sets <code>connect-src 'none'</code> and <code>form-action 'none'</code>: once the page has loaded, the browser refuses to let its code send or fetch data anywhere.</p></div>
+        <div class="sec-item"><h4>No storage</h4><p>No cookies, no localStorage, no IndexedDB, no analytics, no fonts or scripts from anyone else. Close the tab and it’s gone.</p></div>
+        <div class="sec-item"><h4>Injection-proof rendering</h4><p>Trusted Types are enforced. Your text is only ever inserted as plain text, so nothing in a document can run as code.</p></div>
+        <div class="sec-item"><h4>Bounded file parsing</h4><p>Word files are unzipped with hard size limits (protection against zip bombs). Image decoding uses your browser’s own hardened decoder.</p></div>
+        <div class="sec-item"><h4>No AI models in this demo</h4><p>In the full version, the Deep check’s four detectors run in a local server on the user’s own computer, which never connects to the internet and keeps no copy or log of the text. This demo leaves them out and runs only the readable rules, inside this tab. There is no database and no outside model server — nothing to leak, subpoena, sell or train on.</p></div>
+        <div class="sec-item"><h4>An honest limit</h4><p>JavaScript can’t scrub text you paste into a textbox from memory on demand. HopeNoLie clears every reference it holds, and the browser reclaims it. Closing the tab ends it completely.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand brand-sm" href="#top"><svg class="seal" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true"><path class="seal-wax" d="M20 1.6c2.3 0 3.1 1.9 5 2.6 2 .7 4-.4 5.6.9 1.6 1.4 1 3.5 2 5.2 1 1.8 3.2 2.3 3.6 4.4.4 2-1.4 3.4-1.5 5.4-.1 2 1.6 3.6 1 5.6-.6 2-2.9 2.2-4.1 3.8-1.2 1.6-.9 3.900-2.7 5-1.8 1.1-3.8 0-5.8.5-2 .5-3.1 2.4-5.1 2.4s-3.1-1.9-5.1-2.4c-2-.5-4 .6-5.8-.5-1.8-1.1-1.5-3.4-2.7-5-1.2-1.6-3.5-1.8-4.1-3.8-.6-2 1.1-3.6 1-5.6-.1-2-1.9-3.4-1.5-5.4.4-2.1 2.6-2.6 3.6-4.4 1-1.7.4-3.8 2-5.2 1.6-1.300 3.6-.2 5.6-.9 1.9-.7 2.7-2.6 5-2.6Z"/><circle class="seal-ring" cx="20" cy="20" r="12.5"/><text class="seal-letter" x="20" y="26.5" text-anchor="middle">H</text></svg><span class="brand-word">HopeNoLie</span></a>
+      <p class="muted">A heuristic reader, not an oracle. Use it to start conversations, never to end them.</p>
+    </div>
+    <p class="muted small">Runs entirely on your computer · No accounts · No tracking</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

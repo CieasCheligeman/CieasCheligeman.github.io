@@ -1,0 +1,30 @@
+/* HopeNoLie: the "grain of salt" note under the hero, and the section on vendors' accuracy claims. */
+.salt {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: start;
+  padding: clamp(20px, 3vw, 28px) clamp(20px, 3.4vw, 34px); margin: 0 0 28px;
+  border-color: color-mix(in srgb, var(--rose) 45%, var(--line-2));
+  background: color-mix(in srgb, var(--surface-glass) 88%, var(--rose) 4%);
+}
+.salt-mark { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--gold-2); color: var(--gold-1); }
+.salt-mark svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.salt-mark circle { fill: currentColor; stroke: none; }
+.salt h2 { margin: 2px 0 10px; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; }
+.salt p { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.68; }
+.salt p strong { color: var(--ink); }
+.salt .salt-more { margin-top: 12px; }
+.salt .salt-more a { color: var(--rose); text-underline-offset: 3px; }
+
+.claims-why { max-width: 900px; margin: 0 auto 22px; padding: clamp(20px, 3vw, 30px); }
+.claims-why h3 { margin: 0 0 14px; font-size: 22px; }
+.claims-why .facts { margin: 0; }
+.claims-vendors { max-width: 1040px; margin: 0 auto; gap: 18px; align-items: stretch; }
+.vendor-tag { margin: 0 0 6px; font: 400 12.5px/1 var(--caps); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-1); }
+.vendor h3 { font-style: italic; }
+.vendor-claim { color: var(--ink-2); font-size: 15px; line-height: 1.62; margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--line-2); }
+.claims-note { max-width: 900px; margin: 22px auto 0; text-align: center; line-height: 1.7; }
+.claims-note a { color: inherit; }
+
+@media (max-width: 760px) {
+  .salt { grid-template-columns: 1fr; }
+  .claims-vendors { grid-template-columns: 1fr; }
+}

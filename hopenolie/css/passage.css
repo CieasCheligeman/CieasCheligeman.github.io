@@ -1,0 +1,113 @@
+/*
+ * HopeNoLie: the 3D room behind the page (js/sanctum.js) and the page-turn between pages (js/passage.js):
+ * the leaf lifts away and, for a moment, the space between the pages is open sky: an eclipse and still stars.
+ */
+
+/* ---------------------------------------------------------------- the room */
+.sanctum { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; display: block; }
+.has-sanctum body { background-color: transparent; }
+.has-sanctum .aurora { display: none; }
+.has-sanctum .vignette { opacity: 0.55; }
+.has-sanctum body::before { opacity: calc(var(--grain-opacity) * 0.6); }
+/* text that sits straight on the room gets a soft halo of the page colour, so it stays easy to read */
+.has-sanctum .hero .lede, .has-sanctum .hero .motto, .has-sanctum .hero-points, .has-sanctum .section-head p,
+.has-sanctum .section-head h2, .has-sanctum .eyebrow, .has-sanctum .site-footer p, .has-sanctum .scr-cite {
+  text-shadow: 0 0 14px var(--bg), 0 0 4px var(--bg);
+}
+.has-sanctum .site-header { background: color-mix(in srgb, var(--bg) 78%, transparent); }
+
+/* ---------------------------------------------------------------- the page turn */
+@view-transition { navigation: auto; types: passage; }
+
+@property --bloom { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+html:active-view-transition-type(passage) .site-header { view-transition-name: masthead; }
+
+/* behind both pages: deep space. A soft nebula, and at the spine an eclipse: a dark disc ringed by a thin corona */
+html:active-view-transition-type(passage)::view-transition {
+  --sx: 0%;
+  background:
+    radial-gradient(circle at var(--sx) 50%, #000 0 13vmin, rgba(236, 232, 255, calc(0.85 * var(--bloom))) 13.4vmin, rgba(200, 190, 255, calc(0.28 * var(--bloom))) 15vmin, rgba(150, 150, 230, calc(0.08 * var(--bloom))) 26vmin, transparent 44vmin),
+    radial-gradient(55% 45% at 62% 32%, rgba(90, 70, 150, calc(0.32 * var(--bloom))), transparent 70%),
+    radial-gradient(45% 40% at 78% 74%, rgba(40, 90, 120, calc(0.26 * var(--bloom))), transparent 70%),
+    radial-gradient(120% 120% at var(--sx) 50%, #0b0d1c, #020207 72%);
+  animation: vt-light 2.4s cubic-bezier(.3, .6, .2, 1) both;
+}
+html[data-theme="light"]:active-view-transition-type(passage)::view-transition {
+  background:
+    radial-gradient(circle at var(--sx) 50%, rgba(250, 246, 236, 1) 0 13vmin, rgba(150, 118, 66, calc(0.7 * var(--bloom))) 13.3vmin, rgba(190, 160, 110, calc(0.22 * var(--bloom))) 15vmin, transparent 40vmin),
+    radial-gradient(55% 45% at 62% 32%, rgba(190, 180, 220, calc(0.35 * var(--bloom))), transparent 70%),
+    radial-gradient(45% 40% at 78% 74%, rgba(170, 200, 210, calc(0.3 * var(--bloom))), transparent 70%),
+    radial-gradient(120% 120% at var(--sx) 50%, #f4efe4, #d9d4ca 80%);
+}
+@keyframes vt-light {
+  0% { --bloom: 0; }
+  45% { --bloom: 1; }
+  100% { --bloom: 0.6; }
+}
+
+/* the old page is a leaf: it lifts toward you from its spine and turns away into the dark */
+html:active-view-transition-type(passage)::view-transition-group(root) { animation-duration: 2.2s; }
+html:active-view-transition-type(passage)::view-transition-old(root) {
+  transform-origin: 0% 50%;
+  animation: vt-leaf-away 1.05s cubic-bezier(.65, .02, .35, 1) both;
+  z-index: 2;
+}
+@keyframes vt-leaf-away {
+  0% { transform: perspective(160vw) rotateY(0deg); filter: brightness(1) drop-shadow(0 0 0 rgba(0, 0, 0, 0)); opacity: 1; }
+  45% { filter: brightness(0.92) drop-shadow(-40px 0 60px rgba(0, 0, 0, 0.45)); }
+  80% { opacity: 1; }
+  100% { transform: perspective(160vw) rotateY(-100deg); filter: brightness(0.35) drop-shadow(-60px 0 80px rgba(0, 0, 0, 0.6)); opacity: 0; }
+}
+
+/* the new page surfaces from the dark: from depth, tilted and out of focus, into stillness */
+html:active-view-transition-type(passage)::view-transition-new(root) {
+  transform-origin: 50% 60%;
+  animation: vt-rise 1.7s cubic-bezier(.16, .84, .3, 1) 0.45s both;
+  z-index: 1;
+}
+@keyframes vt-rise {
+  0% { transform: perspective(160vw) translateZ(-340px) rotateX(9deg) rotateY(8deg); filter: blur(14px) brightness(0.7) saturate(0.8); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: none; filter: none; opacity: 1; }
+}
+
+/* the masthead stays put: only the page beneath it turns */
+html:active-view-transition-type(passage)::view-transition-group(masthead) { animation-duration: 0.9s; z-index: 5; }
+html:active-view-transition-type(passage)::view-transition-old(masthead),
+html:active-view-transition-type(passage)::view-transition-new(masthead) { animation-duration: 0.9s; }
+
+/* the starfield/ripple canvas floats over everything and simply appears */
+.gilt-storm { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 96; pointer-events: none; view-transition-name: gilt-storm; }
+::view-transition-group(gilt-storm) { z-index: 10; }
+::view-transition-new(gilt-storm) { animation: none; }
+::view-transition-old(gilt-storm) { display: none; }
+
+/* going back to the reader: the leaf turns the other way */
+html:active-view-transition-type(back)::view-transition { --sx: 100%; }
+html:active-view-transition-type(back)::view-transition-old(root) { transform-origin: 100% 50%; animation-name: vt-leaf-back; }
+@keyframes vt-leaf-back {
+  0% { transform: perspective(160vw) rotateY(0deg); filter: brightness(1); opacity: 1; }
+  45% { filter: brightness(0.92) drop-shadow(40px 0 60px rgba(0, 0, 0, 0.45)); }
+  80% { opacity: 1; }
+  100% { transform: perspective(160vw) rotateY(100deg); filter: brightness(0.35) drop-shadow(60px 0 80px rgba(0, 0, 0, 0.6)); opacity: 0; }
+}
+html:active-view-transition-type(back)::view-transition-new(root) { animation-name: vt-rise-back; }
+@keyframes vt-rise-back {
+  0% { transform: perspective(160vw) translateZ(-340px) rotateX(9deg) rotateY(-8deg); filter: blur(14px) brightness(0.7) saturate(0.8); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: none; filter: none; opacity: 1; }
+}
+
+/* browsers without cross-document transitions: a short fade into the dark */
+.gilt-veil {
+  position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 50%, #12142a, #020207 70%);
+  transition: opacity 0.5s ease;
+}
+.gilt-veil.on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:active-view-transition-type(passage)::view-transition-old(root),
+  html:active-view-transition-type(passage)::view-transition-new(root) { animation: none; }
+}

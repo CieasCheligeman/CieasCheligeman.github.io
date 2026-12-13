@@ -1,0 +1,41 @@
+/* HopeNoLie: neurodivergent-writer screeners page (screen.html). Layered over styles/calligraphy/illumination. */
+.nav a[aria-current="page"] { color: var(--ink); background: var(--neutral-soft); }
+
+.scr-intro { padding-top: clamp(40px, 6vw, 72px); }
+.scr-cards { gap: 18px; }
+.scr-cards .care-card p { color: var(--ink-2); line-height: 1.65; }
+.scr-go { display: inline-block; text-decoration: none; margin-top: 6px; }
+
+.scr-form { max-width: 860px; margin: 0 auto; padding: clamp(20px, 3.5vw, 36px); }
+.scr-part { font: 400 13px/1 var(--caps); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-1, var(--ink-2)); margin: 8px 0 4px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.scr-part:not(:first-child) { margin-top: 30px; }
+
+.scr-q { border: 0; margin: 0; padding: 18px 0; border-bottom: 1px dashed var(--line); scroll-margin-top: 90px; }
+.scr-q:last-child { border-bottom: 0; }
+fieldset.scr-q legend { padding: 0; margin-bottom: 12px; font-size: 17px; line-height: 1.5; font-style: normal; }
+.scr-n { display: inline-block; min-width: 1.8em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.scr-q .segmented { padding-left: 1.8em; }
+.scr-q.is-missing legend { color: var(--rose); }
+.scr-q.is-missing .segmented span { border-color: var(--rose); }
+
+.scr-actions { margin-top: 22px; flex-wrap: wrap; align-items: center; }
+.scr-status { color: var(--rose); font-size: 15px; }
+
+.scr-result { margin-top: 24px; padding: 22px 24px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface-2); outline: none; }
+.scr-result h3 { margin: 12px 0 10px; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; }
+.scr-result p { color: var(--ink-2); line-height: 1.65; margin: 10px 0 0; }
+
+.scr-meter-wrap { margin: 14px 0 6px; }
+.scr-meter { position: relative; display: flex; gap: 5px; max-width: 420px; }
+.scr-meter i { flex: 1; height: 12px; border: 1px solid var(--line-2); border-radius: 2px; background: transparent; }
+.scr-meter i.on { background: var(--gold-2, var(--ink)); border-color: var(--gold-2, var(--ink)); }
+.scr-meter::after { content: ""; position: absolute; top: -5px; bottom: -5px; left: calc(var(--cut) * 100% - 3px); width: 2px; background: var(--ink); }
+p.scr-meter-label { font-size: 14px; margin-top: 8px; color: var(--ink-3); }
+
+.scr-cite { max-width: 860px; margin: 28px auto 0; line-height: 1.6; text-align: center; }
+.scr-cite a { color: inherit; }
+
+@media (max-width: 640px) {
+  .scr-q .segmented { padding-left: 0; }
+  .nav a[aria-current="page"] { display: none; }
+}
